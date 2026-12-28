@@ -124,7 +124,7 @@ export class ActividadController {
     }
   }
 
-  @Get('/filter/:P1')
+  @Get('/filter/:P1/:P2/:P3/:P4/:P5/:P6/:P7')
   @CheckPolicy('servicio_atd_gtf')
   @ApiOperation({ summary: 'Filtrar actividades' })
   @ApiResponse({ status: 200, description: 'Actividades filtrados obtenidos satisfactoriamente.' })

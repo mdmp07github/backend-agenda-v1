@@ -124,7 +124,7 @@ export class PerfilController {
     }
   }
 
-  @Get('/filter/:P1')
+  @Get('/filter/:P1/:P2/:P3/:P4/:P5/:P6')
   @CheckPolicy('servicio_prf_gtf')
   @ApiOperation({ summary: 'Filtrar perfiles' })
   @ApiResponse({ status: 200, description: 'Perfiles filtrados obtenidos satisfactoriamente.' })

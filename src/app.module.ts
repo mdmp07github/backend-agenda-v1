@@ -9,6 +9,7 @@ import { ThrottlerCustomGuard } from './guards/throttle.guard';
 import { PerfilModule } from './routers/perfil/perfil.module';
 import { VehiculoModule } from './routers/vehiculo/vehiculo.module';
 import { ActividadModule } from './routers/actividad/actividad.module';
+import { ImagenModule } from './routers/imagen/imagen.module';
 
 @Module({
   imports: [
@@ -36,6 +37,7 @@ import { ActividadModule } from './routers/actividad/actividad.module';
     }),
     VehiculoModule,
     ActividadModule,
+    ImagenModule,
   ],
   controllers: [],
   providers: [{
