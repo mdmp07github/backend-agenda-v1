@@ -1,22 +1,42 @@
-import { Module } from '@nestjs/common';
-import { createObserveModule } from '@nestjs/observe';
-import { AppController } from './app.controller.js';
-import { AppService } from './app.service.js';
-
-export const { ObserveModule, ObserveInstrument } = createObserveModule();
+import { MiddlewareConsumer, Module, NestModule, RequestMethod } from '@nestjs/common';
+import { AuthModule } from './auth/auth.module';
+import { UsuarioModule } from './routers/usuario/usuario.module';
+import { ValidateTokenMiddleware } from './middlewares/validate-token'
+import { JwtModule } from '@nestjs/jwt';
+import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
+import { APP_GUARD } from '@nestjs/core';
+import { ThrottlerCustomGuard } from './guards/throttle.guard';
+import { PerfilModule } from './routers/perfil/perfil.module';
 
 @Module({
   imports: [
-    // Distributed tracing, auto-correlated logs, request/job metrics, error
-    // telemetry, alarms, and more — out of the box. Sign up at https://observe.nestjs.com,
-    // then run `npx @nestjs/observe link` to write your key pair into .env.
-    ObserveModule.forRoot({
-      appKey: process.env.OBSERVE_APP_KEY ?? 'YOUR_APP_KEY',
-      appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',
-      serviceId: 'backend-agenda-v1',
+    AuthModule,
+    UsuarioModule,
+    PerfilModule,
+    JwtModule.register({
+      global: true,
+      secret: process.env.POSTGRES_SECRET,
+      signOptions: { expiresIn: '1d' },
+    }),
+    ThrottlerModule.forRoot({
+      throttlers: [
+        {
+          name: 'default',
+          limit: 120,
+          ttl: 60000,
+        },
+        {
+          name: 'short',
+          limit: 20,
+          ttl: 10000,
+        }
+      ],
     }),
   ],
-  controllers: [AppController],
-  providers: [AppService],
+  controllers: [],
+  providers: [{
+    provide: APP_GUARD,
+    useClass: ThrottlerCustomGuard,
+  }],
 })
-export class AppModule {}
+export class AppModule { }
