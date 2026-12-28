@@ -1,5 +1,4 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import { CreatePerfilDto } from './dto/create-perfil.dto';
 import { UpdatePerfilDto } from './dto/update-perfil.dto';
 import { entity_perfil } from './entities/perfil.entity';
@@ -7,28 +6,6 @@ import { v4 as uuidv4 } from 'uuid';
 import type { Request } from 'express';
 import { entity_usuario } from '../usuario/entities/usuario.entity';
 import { Op } from "sequelize";
-
-interface PerfilCacheResponse {
-  message: string[];
-  statusCode: number;
-  page: string;
-  pages: number;
-  result: {
-    count: number;
-    rows: Array<{
-      id: string;
-      prf_prf_prs: string;
-      prf_prf_vst: string;
-      prf_prf_aut: string;
-      prf_prf_num: string;
-      prf_prf_cmp: string;
-      prf_prf_pcs: string;
-      prf_prf_usu: string;
-      createdAt: string;
-      updatedAt: string;
-    }>;
-  };
-}
 
 const o_page = "1";
 const o_offset = 0;

@@ -7,6 +7,7 @@ import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
 import { APP_GUARD } from '@nestjs/core';
 import { ThrottlerCustomGuard } from './guards/throttle.guard';
 import { PerfilModule } from './routers/perfil/perfil.module';
+import { VehiculoModule } from './routers/vehiculo/vehiculo.module';
 
 @Module({
   imports: [
@@ -32,6 +33,7 @@ import { PerfilModule } from './routers/perfil/perfil.module';
         }
       ],
     }),
+    VehiculoModule,
   ],
   controllers: [],
   providers: [{
