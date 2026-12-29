@@ -66,4 +66,14 @@ export class CreateActividadDto {
   @MaxLength(1, { message: 'El estado no puede exceder los 1 caracter.' })
   @Transform(({ value }) => typeof value === 'string' ? value.trim() : "")
   atd_atd_std!: string;
+
+  @ApiProperty({
+    description: 'Usuario del conductor del vehículo',
+    example: 'correo@example.com',
+    maxLength: 50
+  })
+  @IsString({ message: 'El usuario debe ser una cadena de texto.' })
+  @MaxLength(50, { message: 'El usuario no puede exceder los 50 caracteres.' })
+  @Transform(({ value }) => typeof value === 'string' ? value.trim() : "")
+  atd_atd_usu?: string;
 }

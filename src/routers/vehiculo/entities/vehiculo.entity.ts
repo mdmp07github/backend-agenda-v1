@@ -25,6 +25,11 @@ const entity_vehiculo = sequelize.define("tb_vehiculo", {
     type: DataTypes.STRING(20),
     allowNull: false,
     unique: false
+  },
+  vhl_vhl_usu: {
+    type: DataTypes.STRING(50),
+    allowNull: false,
+    unique: false
   }
 }, {
   tableName: 'tb_vehiculo',

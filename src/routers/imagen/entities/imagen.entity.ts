@@ -30,6 +30,11 @@ const entity_imagen = sequelize.define("tb_imagen", {
     type: DataTypes.STRING(20),
     allowNull: false,
     unique: false
+  },
+  img_img_usu: {
+    type: DataTypes.STRING(50),
+    allowNull: false,
+    unique: false
   }
 }, {
   tableName: 'tb_imagen',

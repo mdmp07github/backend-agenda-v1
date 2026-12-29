@@ -55,7 +55,7 @@ export class ImagenService {
     }
   }
 
-  async servicio_img_gtf(s_img_img_num: string, s_img_img_plc: string, s_img_img_des: string, s_img_img_tam: string, s_img_img_tip: string, s_req: Request) {
+  async servicio_img_gtf(s_img_img_num: string, s_img_img_plc: string, s_img_img_des: string, s_img_img_tam: string, s_img_img_tip: string, s_img_img_usu: string, s_req: Request) {
 
     let o_res = {};
     try {
@@ -105,6 +105,12 @@ export class ImagenService {
       if (s_img_img_tip && s_img_img_tip !== "0") {
         o_condiciones.img_img_tip = {
           [Op.like]: `%${s_img_img_tip}%`
+        };
+      }
+
+      if (s_img_img_usu && s_img_img_usu !== "0") {
+        o_condiciones.img_img_usu = {
+          [Op.like]: `%${s_img_img_usu}%`
         };
       }
 

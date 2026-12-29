@@ -55,7 +55,7 @@ export class VehiculoService {
     }
   }
 
-  async servicio_vhl_gtf(s_vhl_vhl_num: string, s_vhl_vhl_plc: string, s_vhl_vhl_cdt: string, s_vhl_vhl_tlf: string, s_req: Request) {
+  async servicio_vhl_gtf(s_vhl_vhl_num: string, s_vhl_vhl_plc: string, s_vhl_vhl_cdt: string, s_vhl_vhl_tlf: string, s_vhl_vhl_usu: string, s_req: Request) {
 
     let o_res = {};
     try {
@@ -99,6 +99,12 @@ export class VehiculoService {
       if (s_vhl_vhl_tlf && s_vhl_vhl_tlf !== "0") {
         o_condiciones.vhl_vhl_tlf = {
           [Op.like]: `%${s_vhl_vhl_tlf}%`
+        };
+      }
+
+      if (s_vhl_vhl_usu && s_vhl_vhl_usu !== "0") {
+        o_condiciones.vhl_vhl_usu = {
+          [Op.like]: `%${s_vhl_vhl_usu}%`
         };
       }
 

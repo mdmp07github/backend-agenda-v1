@@ -56,4 +56,14 @@ export class CreateImagenDto {
   @MaxLength(20, { message: 'El tipo de imagen no puede exceder los 20 caracteres.' })
   @Transform(({ value }) => typeof value === 'string' ? value.trim() : "")
   img_img_tip!: string;
+
+  @ApiProperty({
+    description: 'Usuario del conductor del vehículo',
+    example: 'correo@example.com',
+    maxLength: 50
+  })
+  @IsString({ message: 'El usuario debe ser una cadena de texto.' })
+  @MaxLength(50, { message: 'El usuario no puede exceder los 50 caracteres.' })
+  @Transform(({ value }) => typeof value === 'string' ? value.trim() : "")
+  img_img_usu?: string;
 }

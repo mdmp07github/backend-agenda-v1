@@ -36,6 +36,11 @@ const entity_actividad = sequelize.define("tb_actividad", {
     allowNull: false,
     unique: false,
     defaultValue: 'N',
+  },
+  atd_atd_usu: {
+    type: DataTypes.STRING(50),
+    allowNull: false,
+    unique: false
   }
 }, {
   tableName: 'tb_actividad',

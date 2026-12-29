@@ -139,10 +139,11 @@ export class ActividadController {
     @Param('P5') atd_atd_fcf: string,
     @Param('P6') atd_atd_deu: string,
     @Param('P7') atd_atd_std: string,
+    @Param('P8') atd_atd_usu: string,
     @Res({ passthrough: true }) res: Response
   ) {
     try {
-      const o_response = await this.actividad_service.servicio_atd_gtf(atd_atd_num, atd_atd_plc, atd_atd_des, atd_atd_fci, atd_atd_fcf, atd_atd_deu, atd_atd_std, req);
+      const o_response = await this.actividad_service.servicio_atd_gtf(atd_atd_num, atd_atd_plc, atd_atd_des, atd_atd_fci, atd_atd_fcf, atd_atd_deu, atd_atd_std, atd_atd_usu, req);
       res.status(o_response.statusCode);
       return o_response;
     } catch (error: { response: any; statusCode: number } | any) {

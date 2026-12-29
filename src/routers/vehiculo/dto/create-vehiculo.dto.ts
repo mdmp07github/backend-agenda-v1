@@ -43,4 +43,14 @@ export class CreateVehiculoDto {
   @MaxLength(20, { message: 'El teléfono del conductor no puede exceder los 20 caracteres.' })
   @Transform(({ value }) => typeof value === 'string' ? value.trim() : "")
   vhl_vhl_tlf?: string;
+
+  @ApiProperty({
+    description: 'Usuario del conductor del vehículo',
+    example: 'correo@example.com',
+    maxLength: 50
+  })
+  @IsString({ message: 'El usuario debe ser una cadena de texto.' })
+  @MaxLength(50, { message: 'El usuario no puede exceder los 50 caracteres.' })
+  @Transform(({ value }) => typeof value === 'string' ? value.trim() : "")
+  vhl_vhl_usu?: string;
 }

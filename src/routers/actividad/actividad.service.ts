@@ -12,7 +12,7 @@ const o_offset = 0;
 const o_limit = 100;
 
 function parseYyyyMmDdHhMmToDate(raw: string): Date {
-  
+
   const year = Number(raw.slice(0, 4));
   const month = Number(raw.slice(4, 6)) - 1;
   const day = Number(raw.slice(6, 8));
@@ -79,7 +79,7 @@ export class ActividadService {
     }
   }
 
-  async servicio_atd_gtf(s_atd_atd_num: string, s_atd_atd_plc: string, s_atd_atd_des: string, s_atd_atd_fci: string, s_atd_atd_fcf: string, s_atd_atd_deu: string, s_atd_atd_std: string, s_req: Request) {
+  async servicio_atd_gtf(s_atd_atd_num: string, s_atd_atd_plc: string, s_atd_atd_des: string, s_atd_atd_fci: string, s_atd_atd_fcf: string, s_atd_atd_deu: string, s_atd_atd_std: string, s_atd_atd_usu: string, s_req: Request) {
 
     let o_res = {};
     try {
@@ -153,6 +153,12 @@ export class ActividadService {
       if (s_atd_atd_std && s_atd_atd_std !== "0") {
         o_condiciones.atd_atd_std = {
           [Op.like]: `%${s_atd_atd_std}%`
+        };
+      }
+
+      if (s_atd_atd_usu && s_atd_atd_usu !== "0") {
+        o_condiciones.atd_atd_usu = {
+          [Op.like]: `%${s_atd_atd_usu}%`
         };
       }
 

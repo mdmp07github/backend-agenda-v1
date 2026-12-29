@@ -137,10 +137,11 @@ export class ImagenController {
     @Param('P3') img_img_des: string,
     @Param('P4') img_img_tam: string,
     @Param('P5') img_img_tip: string,
+    @Param('P6') img_img_usu: string,
     @Res({ passthrough: true }) res: Response
   ) {
     try {
-      const o_response = await this.imagen_service.servicio_img_gtf(img_img_num, img_img_plc, img_img_des, img_img_tam, img_img_tip, req);
+      const o_response = await this.imagen_service.servicio_img_gtf(img_img_num, img_img_plc, img_img_des, img_img_tam, img_img_tip, img_img_usu, req);
       res.status(o_response.statusCode);
       return o_response;
     } catch (error: { response: any; statusCode: number } | any) {

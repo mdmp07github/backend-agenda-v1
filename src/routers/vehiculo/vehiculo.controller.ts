@@ -136,10 +136,11 @@ export class VehiculoController {
     @Param('P2') vhl_vhl_plc: string,
     @Param('P3') vhl_vhl_cdt: string,
     @Param('P4') vhl_vhl_tlf: string,
+    @Param('P5') vhl_vhl_usu: string,
     @Res({ passthrough: true }) res: Response
   ) {
     try {
-      const o_response = await this.vehiculo_service.servicio_vhl_gtf(vhl_vhl_num, vhl_vhl_plc, vhl_vhl_cdt, vhl_vhl_tlf, req);
+      const o_response = await this.vehiculo_service.servicio_vhl_gtf(vhl_vhl_num, vhl_vhl_plc, vhl_vhl_cdt, vhl_vhl_tlf, vhl_vhl_usu, req);
       res.status(o_response.statusCode);
       return o_response;
     } catch (error: { response: any; statusCode: number } | any) {
