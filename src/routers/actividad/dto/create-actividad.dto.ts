@@ -9,22 +9,20 @@ export class CreateActividadDto {
     example: '123',
     maxLength: 50
   })
-  @IsNotEmpty({ message: 'El campo número de vehículo es obligatorio.' })
   @IsString({ message: 'El número de vehículo debe ser una cadena de texto.' })
   @MaxLength(5, { message: 'El número de vehículo no puede exceder los 5 caracteres.' })
   @Transform(({ value }) => typeof value === 'string' ? value.trim() : "")
-  atd_atd_num: string;
+  atd_atd_num?: string;
 
   @ApiProperty({
     description: 'Número de la placa del vehículo',
     example: 'ABC123',
     maxLength: 10
   })
-  @IsNotEmpty({ message: 'El campo número de placa es obligatorio.' })
   @IsString({ message: 'El número de placa debe ser una cadena de texto.' })
   @MaxLength(10, { message: 'El número de placa no puede exceder los 10 caracteres.' })
   @Transform(({ value }) => typeof value === 'string' ? value.trim() : "")
-  atd_atd_plc: string;
+  atd_atd_plc?: string;
 
   @ApiProperty({
     description: 'Descripción de la actividad',
@@ -35,7 +33,7 @@ export class CreateActividadDto {
   @IsString({ message: 'La descripción debe ser una cadena de texto.' })
   @MaxLength(250, { message: 'La descripción no puede exceder los 250 caracteres.' })
   @Transform(({ value }) => typeof value === 'string' ? value.trim() : "")
-  atd_atd_des: string;
+  atd_atd_des!: string;
 
   @ApiProperty({
     description: 'Fecha y hora de la actividad',
@@ -46,18 +44,17 @@ export class CreateActividadDto {
   @IsString({ message: 'La fecha y hora deben ser una cadena de texto.' })
   @MaxLength(12, { message: 'La fecha y hora no puede exceder los 12 caracteres.' })
   @Transform(({ value }) => typeof value === 'string' ? value.trim() : "")
-  atd_atd_fyh: string;
+  atd_atd_fyh!: string;
 
   @ApiProperty({
     description: 'Deuda de la actividad',
     example: '1000',
     maxLength: 12
   })
-  @IsNotEmpty({ message: 'El campo deuda es obligatorio.' })
   @IsString({ message: 'La deuda debe ser una cadena de texto.' })
   @MaxLength(12, { message: 'La deuda no puede exceder los 12 caracteres.' })
   @Transform(({ value }) => typeof value === 'string' ? value.trim() : "")
-  atd_atd_deu: string;
+  atd_atd_deu?: string;
 
   @ApiProperty({
     description: 'Estado de la actividad',
@@ -68,5 +65,5 @@ export class CreateActividadDto {
   @IsString({ message: 'El estado debe ser una cadena de texto.' })
   @MaxLength(1, { message: 'El estado no puede exceder los 1 caracter.' })
   @Transform(({ value }) => typeof value === 'string' ? value.trim() : "")
-  atd_atd_std: string;
+  atd_atd_std!: string;
 }

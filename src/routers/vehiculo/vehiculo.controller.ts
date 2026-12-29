@@ -124,10 +124,10 @@ export class VehiculoController {
     }
   }
 
-  @Get('/filter/:P1')
+  @Get('/filter/:P1/:P2/:P3/:P4')
   @CheckPolicy('servicio_vhl_gtf')
-  @ApiOperation({ summary: 'Filtrar vehiculoes' })
-  @ApiResponse({ status: 200, description: 'Vehiculoes filtrados obtenidos satisfactoriamente.' })
+  @ApiOperation({ summary: 'Filtrar vehiculos' })
+  @ApiResponse({ status: 200, description: 'Vehiculos filtrados obtenidos satisfactoriamente.' })
   @ApiResponse({ status: 400, description: 'Parámetros de filtro inválidos.' })
   @ApiResponse({ status: 401, description: 'No autorizado.' })
   async controlador_vhl_gtf(
