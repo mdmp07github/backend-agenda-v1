@@ -124,7 +124,7 @@ export class ImagenController {
     }
   }
 
-  @Get('/filter/:P1/:P2/:P3/:P4/:P5')
+  @Get('/filter/:P1/:P2/:P3/:P4/:P5/:P6')
   @CheckPolicy('servicio_img_gtf')
   @ApiOperation({ summary: 'Filtrar imagenes' })
   @ApiResponse({ status: 200, description: 'Imagenes filtrados obtenidos satisfactoriamente.' })

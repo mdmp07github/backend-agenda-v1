@@ -134,13 +134,13 @@ export class ActividadService {
 
       if (s_atd_atd_fci && s_atd_atd_fci !== "0" && s_atd_atd_fcf === "0") {
         o_condiciones.atd_atd_fyh = {
-          [Op.gte]: oFechaInicio
+          [Op.lte]: oFechaInicio
         };
       }
 
       if (s_atd_atd_fci === "0" && s_atd_atd_fcf && s_atd_atd_fcf !== "0") {
         o_condiciones.atd_atd_fyh = {
-          [Op.lte]: oFechaFin
+          [Op.gte]: oFechaFin
         };
       }
 

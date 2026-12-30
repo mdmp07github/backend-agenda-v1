@@ -124,7 +124,7 @@ export class VehiculoController {
     }
   }
 
-  @Get('/filter/:P1/:P2/:P3/:P4')
+  @Get('/filter/:P1/:P2/:P3/:P4/:P5')
   @CheckPolicy('servicio_vhl_gtf')
   @ApiOperation({ summary: 'Filtrar vehiculos' })
   @ApiResponse({ status: 200, description: 'Vehiculos filtrados obtenidos satisfactoriamente.' })

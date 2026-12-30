@@ -19,6 +19,7 @@ export class ActividadModule implements NestModule {
         { path: '/actividad/insert', method: RequestMethod.POST },
         { path: '/actividad/update/:id', method: RequestMethod.PATCH },
         { path: '/actividad/delete/:id', method: RequestMethod.DELETE },
+        { path: '/actividad/filter/:P1/:P2/:P3/:P4/:P5/:P6/:P7/:P8', method: RequestMethod.GET },
       );
   }
 }
